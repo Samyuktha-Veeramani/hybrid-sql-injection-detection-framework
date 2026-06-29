@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Security Incident{% endblock %}
+
+{% block content %}
+
+<div class="incident-dark-wrapper">
+
+    <div class="incident-card">
+
+        <div class="incident-header">
+            🚨 SECURITY INCIDENT DETECTED — MALICIOUS REQUEST BLOCKED
+        </div>
+
+        <!-- METRICS GRID -->
+        <div class="incident-metrics">
+
+            <div class="metric">
+                <div class="metric-label">Threat Score</div>
+                <div class="metric-value">{{ threat_score }}/100</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Risk Level</div>
+                <div class="metric-value risk-{{ risk_level|lower }}">
+                    {{ risk_level }}
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">ML Confidence</div>
+                <div class="metric-value">{{ ml_confidence }}%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ ml_confidence }}%;"></div>
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Total Blocked Attacks</div>
+                <div class="metric-value">{{ total_blocked }}</div>
+            </div>
+
+        </div>
+
+        <!-- DETAILS -->
+        <div class="incident-details">
+            <p><strong>Incident ID:</strong> {{ incident_id }}</p>
+            <p><strong>Source IP:</strong> {{ ip_address }}</p>
+            <p><strong>Attack Classification:</strong> {{ attack_type }}</p>
+            <p><strong>Detected Payload:</strong></p>
+<pre class="payload-box">{{ payload }}</pre>
+
+        </div>
+
+        <!-- EXPORT -->
+        <div class="incident-action">
+            <form method="POST" action="{{ url_for('export_incident') }}" class="export-buttons">
+                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <input type="hidden" name="incident_id" value="{{ incident_id }}">
+    <input type="hidden" name="attack_type" value="{{ attack_type }}">
+    <input type="hidden" name="payload" value="{{ payload }}">
+    <input type="hidden" name="threat_score" value="{{ threat_score }}">
+
+    <button type="submit" name="type" value="json" class="export-btn btn-json">
+        Download JSON
+    </button>
+
+    <button type="submit" name="type" value="pdf" class="export-btn btn-pdf">
+        Download PDF
+    </button>
+</form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

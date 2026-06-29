@@ -1,0 +1,6 @@
+2026-02-15 00:25:33.669455 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | admin' OR '1'='1 admin123
+2026-02-15 00:27:12.024165 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | admin' OR '1'='1 admin123
+2026-02-15 00:27:38.340925 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | admin' OR '1'='1 admin
+2026-03-03 21:07:03.553161 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | ImRmMTMxOTBhMmM1ZDNmMzg5OWVkMWRmNzJjMmYzMmY0MTJhMWNjYjgi.aacAEg.5v-dQFH9EQyftFF2A33SZHS-418 ' OR 1=1 -- admin123
+2026-03-03 21:07:29.418672 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | ImRmMTMxOTBhMmM1ZDNmMzg5OWVkMWRmNzJjMmYzMmY0MTJhMWNjYjgi.aacAKQ.-fV4RS5n8SM_EG2gNUOXkDJ1V9g ' OR 1=1 -- admin
+2026-03-04 09:24:45.910490 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | ImRhNGYwOTdkMWQxMjRmMTAwMTBkNDA4MGUwZmUxZjhiYTMzM2ZmMTYi.aaetAA.2NxRCQgYGLycQImIkR-nus9St1k admin' OR 1=1 -- admin123

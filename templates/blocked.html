@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blocked | SecureCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+
+<section class="page">
+  <h2>🚨 SQL Injection Attempt Blocked</h2>
+
+  <p><b>Threat Score:</b> {{ result.threat_score }}/100</p>
+  <p><b>Rule Score:</b> {{ result.rule_score }}</p>
+  <p><b>ML Probability:</b> {{ result.ml_probability }}</p>
+  <p><b>Decision:</b> {{ result.decision }}</p>
+ 
+  {% if result.confidence %}
+<p><b>Confidence Level:</b> {{ result.confidence }}</p>
+{% endif %}
+
+
+  <p style="margin-top:15px;color:#fca5a5;">
+    Malicious input was detected and blocked in real time.
+  </p>
+
+  <a href="{{ url_for('products') }}">← Back to site</a>
+</section>
+
+
+</body>
+</html>

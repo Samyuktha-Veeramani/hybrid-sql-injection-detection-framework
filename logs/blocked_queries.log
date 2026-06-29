@@ -1,0 +1,23 @@
+2026-02-15 00:08:01.555563 | 127.0.0.1 | admin' OR 1=1 -- anything
+2026-02-15 00:10:10.617516 | 127.0.0.1 | admin' OR 1=1 -- anything
+2026-02-15 00:18:49.561547 | 127.0.0.1 | admin' OR '1'='1 anything
+2026-02-15 00:20:14.899475 | 127.0.0.1 | admin' OR '1'='1 anything
+2026-02-15 00:20:50.210234 | 127.0.0.1 | admin' OR '1'='1 anything
+2026-02-15 00:21:11.956981 | 127.0.0.1 | admin' OR '1'='1 anything
+2026-02-15 00:48:30.260466 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | ' OR '1'='1 q='+OR+'1'='1
+2026-02-15 00:50:00.283511 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | ' OR '1'='1 q='+OR+'1'='1
+2026-02-20 19:10:05.371621 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | IjA4MjdkNmUwZDBlODJlMmIwOTRlZDNiMTJkM2NhZGY5NDhjNjUzYTki.aZhkBw.CtI6GcOwPXKXnxZsMIoOSnKZG9U ' OR 1=1 -- password
+2026-02-20 19:10:32.226287 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | IjA4MjdkNmUwZDBlODJlMmIwOTRlZDNiMTJkM2NhZGY5NDhjNjUzYTki.aZhkBw.CtI6GcOwPXKXnxZsMIoOSnKZG9U ' OR 1=1 -- password
+2026-02-20 19:11:45.371903 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | ' OR '1'='1 q='+OR+'1'='1
+2026-03-03 20:43:46.684675 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | ImRmMTMxOTBhMmM1ZDNmMzg5OWVkMWRmNzJjMmYzMmY0MTJhMWNjYjgi.aab6nA.u89ndl_aqRm7qnz8So4vf5kO5nk zk,zchajx Chennai' OR 1=1 -- Tamil Nadu 600040 9876543210 card
+2026-03-04 08:49:39.908184 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | ' OR '1'='1 q='+OR+'1'='1
+2026-03-04 08:51:07.789285 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | IjdlN2U3NzY1Y2EyYjdiNzlhNGM4Nzg3NzVjMjY4NTRhNjBiN2E0YTYi.aaelBg.O7ntxsay-9cCtVv2b3inL2FRJtQ bsjhsw Chennai' OR 1=1 -- Tamil Nadu 600040 9876543210 cod
+2026-03-04 08:51:23.531865 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | IjdlN2U3NzY1Y2EyYjdiNzlhNGM4Nzg3NzVjMjY4NTRhNjBiN2E0YTYi.aaelBg.O7ntxsay-9cCtVv2b3inL2FRJtQ bsjhsw Chennai' OR 1=1 -- Tamil Nadu 600040 9876543210 cod
+2026-03-04 08:52:10.891751 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | IjdlN2U3NzY1Y2EyYjdiNzlhNGM4Nzg3NzVjMjY4NTRhNjBiN2E0YTYi.aaelBg.O7ntxsay-9cCtVv2b3inL2FRJtQ bsjhsw Chennai' OR 1=1 -- Tamil Nadu 600040 9876543210 card
+2026-03-04 08:58:13.935050 | 127.0.0.1 | Comment Injection | Risk:Low | IjdlN2U3NzY1Y2EyYjdiNzlhNGM4Nzg3NzVjMjY4NTRhNjBiN2E0YTYi.aaemvw.--AwtQJS8Zct_l6oS0zJ1knnR38
+2026-05-10 12:14:36.904151 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | ' OR '1'='1 q='+OR+'1'='1
+2026-05-10 23:20:08.259504 | 127.0.0.1 | Union-Based SQL Injection | Risk:Medium | IjE3MDRkOTlkMWM2N2ZhNzlhZTFmZTQ3MjIwZDU1ZTljZGIxZWY0NWIi.agDC8A.MQbIz9siW_hnILCV6SxL12v8Fjs ' UNION SELECT username,password FROM users -- demou1
+2026-05-10 23:20:34.440094 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Medium | IjE3MDRkOTlkMWM2N2ZhNzlhZTFmZTQ3MjIwZDU1ZTljZGIxZWY0NWIi.agDFZg.yUBSsKr_OCZyKcr3feX4RZ68ByQ ' OR SLEEP(5) -- demo
+2026-05-10 23:20:55.912211 | 127.0.0.1 | Comment Injection | Risk:Low | IjE3MDRkOTlkMWM2N2ZhNzlhZTFmZTQ3MjIwZDU1ZTljZGIxZWY0NWIi.agDFfA.Bg7jrGGCDYp1GbwjFBmiVhL803I -- demo
+2026-05-11 14:58:20.399581 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:Low | Ijk4MmYzNjcyNzA4NDA3OTQ2NjRiZjE3OTQwZTgzODlkM2YxYzM2ZmQi.agGhEA.UZ05EE51YxSf_DQdHGDMP0_oPWo ' OR 1=1 -- demou1
+2026-05-11 15:01:16.427651 | 127.0.0.1 | Boolean-Based SQL Injection | Risk:High | ' OR 1=1 -- q='+OR+1=1+--

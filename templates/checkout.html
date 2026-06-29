@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Checkout | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+  <!-- LEFT SECTION -->
+  <div class="checkout-left">
+
+    <h2>Checkout</h2>
+
+    <!-- FORM POSTS TO /checkout -->
+   <form method="POST" action="{{ url_for('checkout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+      <!-- 🔥 NEW SHIPPING DETAILS SECTION -->
+      <div class="checkout-section">
+        <h3>Shipping Details</h3>
+
+        <div class="form-group">
+          <label>Full Address</label>
+          <textarea name="address" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" name="city" required>
+          </div>
+
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" name="state" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pincode</label>
+            <input type="text" name="pincode" required>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" name="phone" required>
+          </div>
+        </div>
+      </div>
+      <!-- 🔥 END SHIPPING DETAILS -->
+
+      <!-- EXISTING PAYMENT SECTION (UNCHANGED) -->
+      <div class="checkout-section">
+        <h3>Select Payment Method</h3>
+
+        <div class="payment-grid">
+
+          <!-- COD -->
+          <label class="payment-card">
+            <input type="radio" name="payment" value="cod" required>
+            <div class="payment-content">
+              <div class="payment-icon">💵</div>
+              <div>
+                <strong>Cash on Delivery</strong>
+                <p>Pay when your order arrives</p>
+              </div>
+            </div>
+          </label>
+
+          <!-- CARD -->
+          <label class="payment-card">
+            <input type="radio" name="payment" value="card">
+            <div class="payment-content">
+              <div class="payment-icon">💳</div>
+              <div>
+                <strong>Credit / Debit Card</strong>
+                <p>Secure Payment</p>
+              </div>
+            </div>
+          </label>
+
+          <!-- UPI -->
+          <label class="payment-card">
+            <input type="radio" name="payment" value="upi">
+            <div class="payment-content">
+              <div class="payment-icon">📱</div>
+              <div>
+                <strong>UPI</strong>
+                <p>Pay using Google Pay, PhonePe</p>
+              </div>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+      <button type="submit" class="place-order-btn">
+        Continue to Payment →
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- RIGHT SECTION (UNCHANGED) -->
+  <div class="checkout-right">
+
+    <h3>Order Summary</h3>
+
+    {% for pid, item in session["cart"].items() %}
+    <div class="summary-item">
+      <img src="{{ url_for('static', filename='images/' ~ item.image) }}">
+      <div>
+        <p>{{ item.name }}</p>
+        <small>Qty: {{ item.qty }}</small>
+      </div>
+      <div>₹{{ item.price * item.qty }}</div>
+    </div>
+    {% endfor %}
+
+    <div class="summary-total">
+      <span>Total</span>
+      <span>₹{{ total }}</span>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

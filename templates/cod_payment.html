@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Cash on Delivery | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="payment-wrapper">
+
+  <div class="payment-card-box">
+
+    <h2 class="payment-title">Cash on Delivery</h2>
+    <p class="payment-total">Total Amount: ₹{{ total }}</p>
+
+    <p class="cod-text">
+      Your order will be delivered within 3–5 business days.
+      Payment will be collected at delivery.
+    </p>
+
+   <form method="POST" action="{{ url_for('cod_payment') }}">
+     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <button type="submit" class="pay-btn">Confirm Order</button>
+</form>
+
+
+  </div>
+
+</div>
+
+
+{% endblock %}

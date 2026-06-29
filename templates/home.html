@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Home | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="home-wrapper">
+
+  <h1 class="home-title">
+    Hello, <span>{{ fullname }}</span> 👋
+  </h1>
+
+  <p class="home-text">
+    Browse products securely on SecureCart.
+  </p>
+
+  <div class="home-search-section">
+    <label class="search-label">Search Products</label>
+
+    <form action="{{ url_for('search') }}" method="GET" class="home-search">
+      <input type="text" name="q" placeholder="Search gadgets, fashion, groceries..." required>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+</div>
+
+<!-- <section class="security-section">
+    <h3>🛡 Real-Time Security Status</h3>
+
+    <div class="security-grid">
+        <div class="security-box">
+            <span>Blocked Attacks</span>
+            <h4>{{ blocked_count }}</h4>
+        </div>
+
+        <div class="security-box">
+            <span>Safe Requests</span>
+            <h4>{{ safe_count }}</h4>
+        </div>
+
+        <div class="security-box">
+            <span>Risk Level</span>
+            <h4 class="safe">LOW</h4>
+        </div>
+    </div>
+</section>
+ -->
+<!-- SECURITY SECTION -->
+<section class="security-section">
+    <div class="container">
+        <h3>🔒 Real-Time SQL Injection Protection</h3>
+        <p>
+            This platform uses Hybrid Machine Learning + Rule-Based Filtering
+            to detect and prevent malicious database queries in real time.
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 SecureCart. All Rights Reserved.</p>
+</footer>
+
+
+{% endblock %}

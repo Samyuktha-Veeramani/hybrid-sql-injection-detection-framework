@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category|capitalize }} | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+  <h2 class="category-title">
+    {{ category|capitalize }}
+  </h2>
+
+  {% if products %}
+  <div class="products-grid">
+    {% for p in products %}
+    <div class="product-card">
+
+     <img src="{{ url_for('static', filename='images/' ~ p['image']) }}"
+     alt="{{ p['name'] }}"
+     class="product-image">
+
+
+
+        <div class="product-info">
+            <h3>{{ p['name'] }}</h3>
+            <p class="price">₹{{ p['price'] }}
+
+            </p>
+
+            <div class="card-actions">
+                <!-- <form action="{{ url_for('add_to_cart', pid=p['id']) }}" method="POST">
+                  
+                    <button class="btn-primary">Add to Cart</button>
+                </form> -->
+                <form method="POST" action="{{ url_for('add_to_cart', pid=p['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn-primary">
+        Add to Cart
+    </button>
+</form>
+
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+    <p>No products found in this category.</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

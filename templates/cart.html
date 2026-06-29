@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Cart | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <h2 class="page-title">Your Cart</h2>
+    
+
+    {% if cart %}
+
+        <!-- CART ITEMS -->
+        <div class="products-grid">
+            {% for pid, item in cart.items() %}
+            <div class="product-card">
+
+                <div class="img-box">
+                    <img src="{{ url_for('static', filename='images/' ~ item.image) }}">
+                </div>
+
+                <div class="product-info">
+                    <h3>{{ item.name }}</h3>
+                    <p class="price">₹{{ item.price }}</p>
+                    <p class="qty">Quantity:</p>
+
+<div class="cart-controls">
+
+    <!-- Decrease -->
+    <form action="{{ url_for('update_quantity', pid=pid, action='dec') }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="qty-btn">−</button>
+</form>
+
+    <!-- Quantity Text -->
+   <form action="{{ url_for('update_quantity_text', pid=pid) }}" method="POST" class="qty-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="number" name="quantity" value="{{ item.qty }}" class="qty-input">
+    <button type="submit" class="update-btn">Update</button>
+</form>
+
+    <!-- Increase -->
+    <form action="{{ url_for('update_quantity', pid=pid, action='inc') }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="qty-btn">+</button>
+</form>
+
+    <!-- Remove -->
+    <form action="{{ url_for('remove_from_cart', pid=pid) }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="remove-btn">Remove</button>
+</form>
+
+
+</div>
+
+
+
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- CART SUMMARY -->
+        <div class="cart-summary">
+
+            <div class="summary-left">
+                <h3>Total: ₹{{ total }}</h3>
+            </div>
+
+            <div class="summary-right">
+                <a href="{{ url_for('checkout_page') }}" class="checkout-btn">
+                    Proceed to Checkout →
+                </a>
+            </div>
+
+        </div>
+
+{% else %}
+<div class="empty-cart-container">
+    <div class="empty-cart-box">
+        <h3>Your cart is empty</h3>
+
+        <a href="{{ url_for('category_page', cat=session.get('last_category', 'gadgets')) }}" class="checkout-btn">
+    Continue Shopping
+</a>
+
+    </div>
+</div>
+{% endif %}
+
+
+</div>
+
+{% endblock %}

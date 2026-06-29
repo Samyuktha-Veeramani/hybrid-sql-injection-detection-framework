@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}My Account | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="account-container">
+
+    <!-- LEFT PROFILE CARD -->
+    <div class="profile-card">
+
+        <div class="avatar-circle">
+            {{ session['fullname'][0] }}
+        </div>
+
+        <h2>{{ session['fullname'] }}</h2>
+        <p class="username">@{{ user.username }}</p>
+
+        <div class="member-since">
+            Member since<br>
+            <strong>{{ user.created_at.split(" ")[0] }}</strong>
+        </div>
+
+        <a href="{{ url_for('orders') }}" class="primary-btn">
+            View Orders
+        </a>
+
+    </div>
+
+    <!-- RIGHT INFO SECTION -->
+    <div class="account-info">
+
+        <!-- ORDER SUMMARY -->
+        <div class="info-card">
+            <h3>Order Summary</h3>
+
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <h4>{{ total_orders }}</h4>
+                    <p>Total Orders</p>
+                </div>
+
+                <div class="summary-box">
+                    <h4>{{ active_orders }}</h4>
+                    <p>Active Orders</p>
+                </div>
+
+                <div class="summary-box">
+                    <h4>{{ cancelled_orders }}</h4>
+                    <p>Cancelled</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECURITY STATUS -->
+        <div class="info-card">
+            <h3>Security Status</h3>
+
+            <div class="security-item">
+                <span>SQL Injection Protection</span>
+                <span class="status-badge active">Active</span>
+            </div>
+
+            <div class="security-item">
+                <span>Hybrid ML Detection</span>
+                <span class="status-badge active">Enabled</span>
+            </div>
+
+            <div class="security-item">
+                <span>Cart Abuse Protection</span>
+                <span class="status-badge active">Active</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

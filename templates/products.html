@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products | SecureCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">SecureCart 🛒</div>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('products') }}" class="active">Products</a>
+    <a href="{{ url_for('cart') }}">Cart</a>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<section class="page">
+  <h2>Our Products</h2>
+
+  <!-- 🔔 FLASH MESSAGES (SECURITY / ERROR / SUCCESS) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if risk_info %}
+  {% if not products %}
+<div class="security-panel">
+
+  <div class="security-alert">
+    🚫 Results hidden due to suspicious activity.
+  </div>
+
+  {% if risk_info %}
+  <div class="security-metrics">
+    <div class="metric">
+      <span class="label">Threat Score</span>
+      <span class="value">{{ risk_info.threat_score }}/100</span>
+    </div>
+    <div class="metric">
+      <span class="label">Risk Level</span>
+      <span class="value danger">{{ risk_info.confidence }}</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="security-footer">
+    Malicious search query detected. Request blocked.
+  </div>
+
+</div>
+{% endif %}
+
+<div class="risk-box">
+  <div><b>Threat Score:</b> {{ risk_info.threat_score }}/100</div>
+  <div><b>Risk Level:</b> {{ risk_info.confidence }}</div>
+</div>
+{% endif %}
+
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="products-grid">
+    {% for p in products %}
+    <div class="product-card">
+
+      <div class="img-box">
+        <img
+          src="{{ url_for('static', filename='images/' ~ (p[3] if p[3] else 'default.png')) }}"
+          alt="{{ p[1] }}"
+          onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/default.png') }}';">
+      </div>
+
+      <div class="product-info">
+        <h3>
+          <a href="{{ url_for('product_detail', pid=p[0]) }}" class="product-link">
+            {{ p[1] }}
+          </a>
+        </h3>
+
+        <div class="price">₹ {{ "%.2f"|format(p[2]) }}</div>
+
+       <form method="POST" action="{{ url_for('add_to_cart', pid=p[0]) }}">
+    <button type="submit" class="btn btn-soft">Add to Cart</button>
+</form>
+
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product[1] }} | SecureCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">SecureCart 🛒</div>
+  <div class="nav-links">
+    <a href="{{ url_for('products') }}">← Back to Products</a>
+  </div>
+</nav>
+
+<section class="product-detail-page">
+
+  <div class="product-detail-card">
+
+    <div class="product-detail-image">
+      <img
+        src="{{ url_for('static', filename='images/' ~ (product[3] if product[3] else 'default.png')) }}"
+        alt="{{ product[1] }}"
+        onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/default.png') }}';">
+    </div>
+
+    <div class="product-detail-info">
+      <h1>{{ product[1] }}</h1>
+
+      <p class="product-price">
+        ₹ {{ "%.2f"|format(product[2]) }}
+      </p>
+
+      <p class="product-desc">
+        High-quality product with secure checkout, warranty, and fast delivery.
+      </p>
+
+     <form method="POST" action="{{ url_for('add_to_cart', pid=product[0]) }}">
+    <button type="submit" class="btn btn-primary">Add to Cart</button>
+</form>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

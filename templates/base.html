@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SecureCart{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+
+</head>
+<body>
+    <header class="navbar">
+    <div class="nav-left">
+        <a href="{{ url_for('home') }}" class="logo">
+            🔐SecureCart
+        </a>
+    </div>
+
+    {% if session.get("user_id") %}
+        <!-- Logged In Navbar -->
+        <nav class="nav-right">
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <div class="dropdown">
+                <button class="dropbtn">Categories ▾</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('category_page', cat='gadgets') }}">Gadgets</a>
+                    <a href="{{ url_for('category_page', cat='footwear') }}">Footwear</a>
+                    <a href="{{ url_for('category_page', cat='groceries') }}">Groceries</a>
+                    <a href="{{ url_for('category_page', cat='accessories') }}">Accessories</a>
+                </div>
+            </div>
+
+            <a href="{{ url_for('cart') }}">Cart</a>
+            <a href="{{ url_for('orders') }}">Orders</a>
+            <a href="{{ url_for('account') }}">{{ session.get('fullname') }}</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </nav>
+
+    {% else %}
+        <!-- Logged Out Navbar -->
+        <nav class="nav-right">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Signup</a>
+        </nav>
+    {% endif %}
+</header>
+
+    <!-- FLASH MESSAGES -->
+    <div class="flash-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

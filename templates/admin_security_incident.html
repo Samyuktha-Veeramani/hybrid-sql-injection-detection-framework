@@ -1,0 +1,73 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Admin Security Alert{% endblock %}
+
+{% block content %}
+
+<div class="admin-incident-wrapper">
+
+    <div class="admin-incident-card">
+
+        <!-- HEADER -->
+        <div class="admin-incident-header">
+            🔐 ADMIN SECURITY INCIDENT
+        </div>
+
+        <!-- RISK BANNER -->
+        <div class="risk-banner risk-{{ risk_level|lower }}">
+            Threat Level: {{ risk_level }}
+        </div>
+
+        <!-- INCIDENT DETAILS GRID -->
+        <div class="admin-incident-grid">
+
+            <div class="incident-box">
+                <span class="label">Incident ID</span>
+                <span class="value">{{ incident_id }}</span>
+            </div>
+
+            <div class="incident-box">
+                <span class="label">Attack Type</span>
+                <span class="value">{{ attack_type }}</span>
+            </div>
+
+            <div class="incident-box">
+                <span class="label">Threat Score</span>
+                <span class="value">{{ threat_score }}/100</span>
+            </div>
+
+            <div class="incident-box">
+                <span class="label">Source IP</span>
+                <span class="value">{{ ip_address }}</span>
+            </div>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="admin-incident-description">
+            <p>
+                This malicious request targeted the <strong>SecureCart Admin Interface</strong>.
+                The activity has been detected, logged, and classified by the
+                <strong>Hybrid Detection Engine</strong>.
+            </p>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="admin-incident-actions">
+    <a href="{{ url_for('admin_logout') }}" class="btn-admin-danger">
+        Terminate Session
+    </a>
+</div>
+
+
+    </div>
+
+</div>
+<script>
+    setTimeout(function(){
+        window.location.href = "{{ url_for('admin_logout') }}";
+    }, 10000);
+</script>
+
+
+{% endblock %}

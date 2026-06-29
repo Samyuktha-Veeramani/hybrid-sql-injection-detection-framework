@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}UPI Payment | SecureCart{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+
+<div class="payment-wrapper">
+
+  <div class="payment-card-box">
+
+    <h2 class="payment-title">UPI Payment</h2>
+    <p class="payment-total">Total Amount: ₹{{ total }}</p>
+
+    <!-- SCAN QR -->
+    <div class="upi-section">
+      <h4>Scan QR Code</h4>
+
+      <div class="qr-container">
+        <img src="{{ url_for('static', filename='images/upi_qr.png') }}" alt="UPI QR"
+             alt="UPI QR Code">
+      </div>
+
+      <p class="or-divider">OR</p>
+
+      <h4>Enter UPI ID</h4>
+    
+
+      <input type="text" id="upi_id" name="upi_id" placeholder="example@upi" required>
+      
+    </div>
+
+ <button id="upiPayBtn">Pay ₹{{ total }}</button>
+
+
+  </div>
+
+</div>
+<!-- 
+<script>
+    document.getElementById("upiPayBtn").addEventListener("click", async function(){
+
+    const upiId = document.getElementById("upi_id").value;
+
+    try {
+
+        const res = await fetch("/payment/upi", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                upi_id: upiId
+            })
+        });
+
+        // 🔥 If blocked (403), render the returned HTML page
+        if (!res.ok) {
+            const text = await res.text();
+            document.open();
+            document.write(text);
+            document.close();
+            return;
+        }
+
+        const data = await res.json();
+
+        if(data.status === "success"){
+            window.location.href = "/payment-success";
+        } else {
+            alert("Payment Failed");
+        }
+
+    } catch(err){
+        console.error(err);
+        alert("Network Error");
+    }
+});
+
+</script> -->
+
+<script>
+document.getElementById("upiPayBtn").addEventListener("click", async function(){
+
+    const upiId = document.getElementById("upi_id").value;
+
+    const csrfToken = document
+        .querySelector('meta[name="csrf-token"]')
+        .getAttribute("content");
+
+    try {
+
+        const res = await fetch("/payment/upi", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken   // 🔥 IMPORTANT
+            },
+            body: JSON.stringify({
+                upi_id: upiId
+            })
+        });
+
+        if (!res.ok) {
+            const text = await res.text();
+            document.open();
+            document.write(text);
+            document.close();
+            return;
+        }
+
+        const data = await res.json();
+
+        if(data.status === "success"){
+            window.location.href = "/payment-success";
+        } else {
+            alert("Payment Failed");
+        }
+
+    } catch(err){
+        console.error(err);
+        alert("Network Error");
+    }
+});
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Login | SecureCart{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+    <div class="auth-brand">
+        <span class="brand-logo">🛒</span>
+        <span class="brand-name">SecureCart</span>
+    </div>
+
+    <h2>Welcome Back</h2>
+    <p class="auth-subtitle">Login to continue shopping securely</p>
+
+            <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <p class="auth-link">
+            Don’t have an account?
+            <a href="{{ url_for('register') }}">Create one</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

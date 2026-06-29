@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Payment Successful | SecureCart{% endblock %}
+
+{% block content %}
+
+<div class="success-page">
+ <div class="success-card">
+        <h2>🎉Order Placed Successfully!</h2>
+        <p>Your order has been confirmed.</p>
+
+        <a href="{{ url_for('orders') }}" class="success-btn">
+            Go to My Orders →
+        </a>
+    </div>
+
+</div>
+
+<!-- CONFETTI -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (typeof confetti === "undefined") {
+        console.error("Confetti not loaded!");
+        return;
+    }
+
+    const duration = 2500;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 10,
+            spread: 100,
+            startVelocity: 30,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+
+    setTimeout(function(){
+        window.location.href = "/orders";
+    }, 2500);
+});
+</script>
+
+{% endblock %}
