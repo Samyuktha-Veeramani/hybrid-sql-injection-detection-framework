@@ -1,0 +1,39 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite database (if generated locally)
+*.db
+
+# Model cache (optional)
+*.pkl
+
+# Build files
+dist/
+build/
+
+# Testing cache
+.pytest_cache/
